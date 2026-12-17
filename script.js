@@ -1115,6 +1115,7 @@ function startTest(testId) {
 function renderStudentResults() {
   const container = document.getElementById("studentResultsList");
   if (!container || !currentStudent) return;
+  
   const results = getData("bsa_results", []);
   const ownResults = results.filter(result =>
     String(result.studentId) === String(currentStudent.id)
@@ -1385,3 +1386,57 @@ function renderRecentTestResults() {
     </div>
   `).join("");
 }
+Make all app functions available to HTML buttons
+Object.assign(window, {
+  getData,
+  saveData,
+  escapeHTML,
+  showPanel,
+  closePanels,
+  today,
+  logout,
+  renderPublicClasses,
+  togglePassword,
+  showLogin,
+  showStudentLogin,
+  showAdminLogin,
+  showRegister,
+  registerStudent,
+  login,
+  showAdminDashboard,
+  renderPending,
+  approveStudent,
+  rejectStudent,
+  renderStudentAccounts,
+  resetStudentPassword,
+  toggleStudentStatus,
+  deleteStudent,
+  saveAdminSettings,
+  getStudentFeeData,
+  renderFees,
+  saveMonthlyFee,
+  recordFeePayment,
+  getStudentFeeStatus,
+  renderAttendance,
+  saveAttendance,
+  updateNoteSubjects,
+  addNote,
+  renderAdminNotes,
+  deleteNote,
+  addTest,
+  renderAdminTests,
+  deleteTest,
+  renderStudentNotes,
+  renderStudentTests,
+  startTest,
+  renderStudentResults,
+  renderAdminResults,
+  downloadBackup,
+  restoreBackup,
+  toggleMenu,
+  startDashboardPage,
+  showStudentDashboard,
+  renderStudentFeeStatus,
+  renderStudentProgress,
+  renderRecentTestResults
+});
