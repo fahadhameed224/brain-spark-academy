@@ -1386,7 +1386,7 @@ function renderRecentTestResults() {
     </div>
   `).join("");
 }
-Make all app functions available to HTML buttons
+// Make all app functions available to HTML buttons
 Object.assign(window, {
   getData,
   saveData,
