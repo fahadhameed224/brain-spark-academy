@@ -1077,7 +1077,7 @@ function startTest(testId) {
   };
   window.cancelTest = function() {
     if (confirm("Are you sure you want to cancel this test?")) {
-      renderStudentDashboard();
+      showStudentDashboard();
     }
   };
   function finishTest() {
@@ -1100,7 +1100,7 @@ function startTest(testId) {
     });
     if (!saveData("bsa_results", results)) {
       alert("Could not save your result.");
-      renderStudentDashboard();
+      showStudentDashboard();
       return;
     }
     container.innerHTML = `
@@ -1108,7 +1108,7 @@ function startTest(testId) {
         <h2>Test Completed!</h2>
         <h3>Your Score: ${score} / ${test.questions.length}</h3>
         <p>Percentage: ${Math.round(score / test.questions.length * 100)}%</p>
-        <button class="action-btn" onclick="renderStudentDashboard()">Back to Dashboard</button>
+        <button class="action-btn" onclick="showStudentDashboard()">Back to Dashboard</button>
       </div>
     `;
   }
