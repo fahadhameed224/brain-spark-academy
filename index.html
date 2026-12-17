@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#06283d">
+  <title>Brain Spark Academy</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="header">
+  <div class="brand">
+    <div class="logo">💡</div>
+    <div>
+      <h2>Brain Spark Academy</h2>
+      <small>Where Ideas Spark Success</small>
+    </div>
+  </div>
+  <button id="menuBtn" class="menu-btn" type="button">☰</button>
+  <nav id="nav">
+    <a href="#home">Home</a>
+    <a href="#about">About</a>
+    <a href="#subjects">Classes & Subjects</a>
+    <a href="#contact">Contact</a>
+    <button type="button" onclick="showStudentLogin()">Student Login</button>
+    <button type="button" onclick="showAdminLogin()">Admin Login</button>
+  </nav>
+</header>
+<main>
+  <section class="hero" id="home">
+    <div class="hero-content">
+      <span class="tag">ADMISSIONS OPEN!</span>
+      <h1>Think, Learn,<br><span>Succeed!</span></h1>
+      <h3>TUITION CLASSES</h3>
+      <p>Quality Education. Strong Concepts. Bright Futures.</p>
+      <button type="button" onclick="showRegister()" class="gold-btn">
+        Enroll Now
+      </button>
+    </div>
+    <div class="hero-art">🎓<br>📚</div>
+  </section>
+  <section class="section" id="about">
+    <h2>Why Choose Us?</h2>
+    <div class="cards">
+      <article class="card">
+        <h3>👨‍🏫 Expert Teacher</h3>
+        <p>Learn from highly qualified and experienced educator.</p>
+      </article>
+      <article class="card">
+        <h3>🎯 Concept-Based Learning</h3>
+        <p>We focus on building strong concepts for a deeper understanding.</p>
+      </article>
+      <article class="card">
+        <h3>📈 Better Results</h3>
+        <p>Personalized attention and smart strategies to help you achieve your goals.</p>
+      </article>
+      <article class="card">
+        <h3>🎓 All Levels & Subjects</h3>
+        <p>Classes available from Nursery to Class 12.</p>
+      </article>
+    </div>
+  </section>
+  <section class="section" id="subjects">
+    <h2>Classes & Subjects</h2>
+    <p class="center">Nursery, KG and Class 1 to Class 12</p>
+    <div id="publicClasses" class="class-grid">
+      <p>Classes and subjects will appear here.</p>
+    </div>
+  </section>
+  <section class="section join-section">
+    <h2>Your Success Starts Here!</h2>
+    <p>Enroll now! Limited seats – Hurry up!</p>
+    <button type="button" class="gold-btn" onclick="showRegister()">
+      Join Academy
+    </button>
+  </section>
+  <section class="section" id="contact">
+    <h2>Contact Us</h2>
+    <p>📞 0312-9494459</p>
+    <p>📍 Sector C4, Street #29</p>
+  </section>
+  <section class="section panel hidden" id="authPanel">
+    <button
+      type="button"
+      class="close-btn"
+      onclick="closePanels()"
+      aria-label="Close"
+    >✕</button>
+    <div id="authContent"></div>
+  </section>
+</main>
+<footer>
+  <h2>Brain Spark Academy</h2>
+  <p>Where Ideas Spark Success</p>
+  <p>Think, Learn, Succeed.</p>
+  <small>© 2026 Brain Spark Academy</small>
+</footer>
+<script type="module" src="script.js"></script>
+</body>
+</html>
