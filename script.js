@@ -1,4 +1,4 @@
-import { db, auth } from "./firebase.js";
+import { db, auth, signInWithEmailAndPassword } from "./firebase.js";
 
 const DEFAULT_ADMIN_USERNAME = "admin";
 const DEFAULT_ADMIN_PASSWORD = "BrainSpark2026";
@@ -349,7 +349,7 @@ function registerStudent() {
   alert("Registration submitted. Admin approval is required.");
   showStudentLogin();
 }
-function login() {
+async function login() {
   const loginForm = authContent.querySelector("[data-login-type]");
   const type = loginForm?.dataset.loginType;
   const username = document.getElementById("loginUser").value.trim();
@@ -359,19 +359,21 @@ function login() {
     return;
   }
   if (type === "admin") {
-    if (
-      username.toLowerCase() === ADMIN_USERNAME.toLowerCase() &&
-      password === ADMIN_PASSWORD
-    ) {
-      currentStudent = null;
-      sessionStorage.setItem("bsa_login_role", "admin");
-      sessionStorage.removeItem("bsa_student_id");
-      window.location.href = "admin.html";
-    } else {
-      alert("Incorrect Admin username or password.");
-    }
-    return;
+  try { await signInWithEmailAndPassword(auth, username, password);
+
+   
+    currentStudent = null;
+    sessionStorage.setItem("bsa_login_role", "admin");
+    sessionStorage.removeItem("bsa_student_id");
+    window.location.href = "admin.html";
+
+  } catch (error) {
+    alert("Admin login failed. Check your email and password.");
+    console.error(error);
   }
+
+  return;
+}
   const student = students.find(s =>
     s.username.toLowerCase() === username.toLowerCase() &&
     s.password === password
@@ -1115,7 +1117,6 @@ function startTest(testId) {
 function renderStudentResults() {
   const container = document.getElementById("studentResultsList");
   if (!container || !currentStudent) return;
-  
   const results = getData("bsa_results", []);
   const ownResults = results.filter(result =>
     String(result.studentId) === String(currentStudent.id)
